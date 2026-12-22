@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lock In</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Lock In</h1>
+    
+    <div class="input-section">
+      <input 
+        type="text" 
+        id="websiteInput" 
+        placeholder="Enter website (e.g., youtube.com)"
+        autocomplete="off"
+      >
+      <div class="button-group">
+        <button id="addButton">Block URL</button>
+        <button id="blockCurrentButton" class="block-current-btn">Block this site</button>
+      </div>
+      <p id="inputError" class="input-error" style="display: none;"></p>
+    </div>
+
+    <div class="blocked-list">
+      <h2>Blocked Websites</h2>
+      <div id="blockedSites"></div>
+      <p id="emptyMessage" class="empty-message">No sites blocked yet</p>
+    </div>
+  </div>
+
+  <!-- Time Lock Dialog -->
+  <div id="timeLockDialog" class="dialog-overlay" style="display: none;">
+    <div class="dialog">
+      <h3>Lock Duration</h3>
+      <p>How long should this site be locked?</p>
+      <div class="time-inputs">
+        <div class="time-input-group">
+          <input type="number" id="hoursInput" min="0" max="999" value="1" />
+          <label>hours</label>
+        </div>
+        <div class="time-input-group">
+          <input type="number" id="minutesInput" min="0" max="59" value="0" />
+          <label>minutes</label>
+        </div>
+      </div>
+      <div class="dialog-buttons">
+        <button id="cancelLockBtn" class="secondary-btn">Cancel</button>
+        <button id="confirmLockBtn" class="primary-btn">Lock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Password Dialog -->
+  <div id="passwordDialog" class="dialog-overlay" style="display: none;">
+    <div class="dialog">
+      <h3 id="passwordDialogTitle">Enter Password</h3>
+      <p id="passwordDialogDesc">Enter password to remove this blocked site</p>
+      <input type="password" id="passwordInput" placeholder="Enter password" autocomplete="off" />
+      <p id="passwordError" class="error-message" style="display: none;">Incorrect password</p>
+      <div class="dialog-buttons">
+        <button id="cancelPasswordBtn" class="secondary-btn">Cancel</button>
+        <button id="confirmPasswordBtn" class="primary-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
